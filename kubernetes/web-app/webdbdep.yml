@@ -1,24 +1,24 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: vprodb
+  name: webdb
   labels:
-    app: vprodb
+    app: webdb
 spec:
   selector:
     matchLabels:
-      app: vprodb
+      app: webdb
   replicas: 1
   template:
     metadata:
       labels:
-        app: vprodb
-    spec:
+        app: webdb
+  spec:
       containers:
-      - name: vprodb
+      - name: webdb
         image: vprofile/vprofiledb 
         ports:
-        - name: vprodb-port
+        - name: webdb-port
           containerPort: 3306
         env: 
          - name: MYSQL_ROOT_PASSWORD
